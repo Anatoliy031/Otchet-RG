@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>Итоговый отчёт — ВОЛС | АО «Россети Кубань»</title>
+  <meta name="description" content="Итоговый отчёт о визите рабочей группы по направлению ВОЛС. KPI, результаты, лучшие практики и вложения." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --rs-blue:#0033A0; --rs-blue-600:#0A47C6; --rs-accent:#00AEEF;
+      --bg:#f4f7fb; --card:#ffffff; --border:#e6edf6;
+      --ink:#0b1a2b; --muted:#5f6b7a;
+      --ok:#0a7a2d; --warn:#b36b00; --bad:#b00020;
+      --radius:16px; --shadow:0 10px 30px rgba(0,0,0,.08);
+      --nav-h:60px;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{ --bg:#0c1324; --card:#111a30; --border:#1c2742; --ink:#e9eef7; --muted:#b3c0d6; --shadow:0 10px 30px rgba(0,0,0,.35) }
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;-webkit-text-size-adjust:100%}
+    a{color:var(--rs-blue-600);text-decoration:none}
+    a:hover{text-decoration:underline}
+    button{cursor:pointer}
+
+    /* Header */
+    header{
+      position:sticky;top:0;z-index:50;height:var(--nav-h);
+      backdrop-filter:saturate(180%) blur(8px);
+      background:linear-gradient(90deg, rgba(0,51,160,.96), rgba(10,71,198,.96));
+      color:#fff;box-shadow:var(--shadow)
+    }
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h)}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800}
+    .brand svg{width:26px;height:26px}
+    .menu{display:flex;gap:16px;font-weight:600}
+    .menu a{color:#fff;opacity:.92}
+    .menu a:hover{opacity:1}
+    .burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.25);border-radius:12px;background:transparent;color:#fff}
+
+    /* Mobile sheet */
+    .mnav{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;z-index:60}
+    .mnav .sheet{position:absolute;right:0;top:0;bottom:0;width:min(85vw,380px);background:linear-gradient(180deg,#0b1f56,#0a47c6);color:#fff;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:-8px 0 20px rgba(0,0,0,.3)}
+    .mnav a{color:#fff;font-weight:700;padding:12px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
+    .mnav.show{display:block}
+
+    /* Hero */
+    .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--border);
+      background:radial-gradient(900px 300px at 100% -60%, rgba(0,174,239,.25), transparent 60%),
+                 radial-gradient(700px 260px at -10% 0%, rgba(255,255,255,.35), transparent 60%),
+                 linear-gradient(180deg, rgba(255,255,255,.06), transparent 40%);
+    }
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding:22px 0 22px}
+    .badge{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4)}
+    .title{font-size:34px;line-height:1.15;margin:14px 0 8px;font-weight:800;color:#fff}
+    .subtitle{color:#eaf3ff;font-size:15px}
+    .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--ink);font-weight:600;box-shadow:var(--shadow);min-height:44px}
+    .btn.primary{background:linear-gradient(90deg,var(--rs-blue),var(--rs-blue-600));color:#fff;border-color:rgba(255,255,255,.25)}
+    .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+    .btn:hover{transform:translateY(-1px);transition:.15s}
+    .hero-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+    .kpi{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .kpi .tile{border:1px solid var(--border);border-radius:14px;padding:12px;background:linear-gradient(180deg, rgba(0,174,239,.06), transparent 60%)}
+    .kpi .h{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+    .kpi .v{font-size:19px;font-weight:800}
+
+    section{padding:26px 0}
+    h2{font-size:20px;margin:0 0 12px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+    .col-6{grid-column:span 6} .col-12{grid-column:span 12}
+
+    /* Timeline / day accordions */
+    .day{border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:12px;background:var(--card)}
+    .day-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;background:linear-gradient(90deg, rgba(0,51,160,.08), transparent)}
+    .day-h .d{font-weight:800} .day-h small{color:var(--muted);font-weight:600}
+    .toggle{appearance:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--border);display:grid;place-items:center;background:#fff}
+    .toggle:after{content:"+";font-weight:800} .day.open .toggle:after{content:"–"}
+    .day-b{display:none;padding:8px 10px 12px} .day.open .day-b{display:block}
+    .timeline{position:relative;padding-left:20px}
+    .timeline:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--rs-blue-600),transparent)}
+    .evt{position:relative;margin:8px 0;padding:10px;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+    .evt:before{content:"";position:absolute;left:-5px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--rs-accent);box-shadow:0 0 0 3px rgba(0,174,239,.2)}
+    .evt h4{margin:0;font-size:15px} .evt .desc{color:var(--muted);font-size:14px;margin-top:6px}
+
+    /* Attachments grid */
+    .att{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+    .att .tile{display:flex;flex-direction:column;gap:8px;border:1px solid var(--border);border-radius:14px;padding:12px;background:var(--card)}
+    .att .tile .head{font-weight:800}
+    .att .tile .note{color:var(--muted);font-size:13px}
+    .row{display:flex;gap:8px;flex-wrap:wrap}
+
+    /* Utilities */
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{padding:6px 10px;border-radius:999px;border:1px solid var(--border);background:var(--card);font-size:12px;color:var(--muted)}
+    .search{display:flex;gap:8px}
+    .search input{flex:1;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--ink)}
+    .hint{font-size:12px;color:var(--muted)}
+    .no-export{display:inherit}
+    #quick-actions{position:fixed;bottom:14px;right:14px;display:flex;flex-direction:column;gap:8px;z-index:70}
+
+    /* Print / Export */
+    @media print{
+      header,#quick-actions,.burger,.menu,.mnav,.search,.hint,.no-print{display:none!important}
+      .title{color:#000}
+      .day-b{display:block}
+      .day{break-inside:avoid}
+      body{background:#fff}
+    }
+
+    /* Mobile */
+    @media (max-width:960px){ .hero-grid{grid-template-columns:1fr} .menu{display:none} .burger{display:flex} }
+    @media (max-width:640px){
+      :root{--nav-h:56px}
+      .title{font-size:28px} h2{font-size:18px}
+      .wrap{padding:0 12px}
+      .kpi{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" stroke="white" stroke-width="2"/>
+        <path d="M7 12h10M12 7v10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div>Итоговый отчёт — <span style="opacity:.85">ВОЛС</span></div>
+    </div>
+    <nav class="menu">
+      <a href="#summary">Итоги</a>
+      <a href="#program">По дням</a>
+      <a href="#best">Лучшие практики</a>
+      <a href="#attachments">Вложения</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+  </div>
+</header>
+
+<!-- Mobile panel -->
+<div class="mnav" id="mnav" aria-hidden="true">
+  <div class="sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div style="font-weight:800">Навигация</div>
+      <button class="btn" id="closeMnav">✕</button>
+    </div>
+    <a href="#summary" class="mitem">Итоги</a>
+    <a href="#program" class="mitem">По дням</a>
+    <a href="#best" class="mitem">Лучшие практики</a>
+    <a href="#attachments" class="mitem">Вложения</a>
+  </div>
+</div>
+
+<main id="exportArea"><!-- всё внутри экспортируется в PDF/Word -->
+  <!-- HERO -->
+  <div class="hero no-export">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="badge">10–12 сентября 2025 • Итоговый отчёт</span>
+          <h1 class="title">Визит рабочей группы по направлению ВОЛС</h1>
+          <p class="subtitle">Краткие итоги, KPI осмотров, лучшие практики и комплект вложений.</p>
+          <div class="cta">
+            <button class="btn primary" id="pdfBtn">Скачать как PDF</button>
+            <button class="btn" id="docxBtn">Скачать как Word (DOCX)</button>
+            <a class="btn ghost" id="originalDocBtn" href="assets/final-report.docx" download>Исходный Word (из репо)</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="kpi">
+            <div class="tile">
+              <div class="h">РЭС</div><div class="v">3</div>
+              <div class="h" style="margin-top:6px">Населённых пунктов</div><div class="v">7</div>
+            </div>
+            <div class="tile">
+              <div class="h">Локаций (ВЛ 0,4–10 кВ)</div><div class="v">9</div>
+              <div class="h" style="margin-top:6px">Опор осмотрено</div><div class="v">180</div>
+            </div>
+            <div class="tile">
+              <div class="h">Протяжённость подвеса</div><div class="v">~7 км</div>
+              <div class="h" style="margin-top:6px">Соответствие договорам</div><div class="v">100%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <section id="summary">
+    <div class="wrap grid">
+      <div class="col-12 card">
+        <h2>Резюме</h2>
+        <p><b>Визит проведён в полном объёме по утверждённой программе.</b> Все осмотренные объекты связи на опорах ВЛ находятся в рамках действующих договоров (подтверждение по реестрам и фактическим осмотрам). Цели визита — показать организацию процессов, обменяться практиками и унифицировать подходы — достигнуты.</p>
+        <div class="chips" aria-label="ключевые темы">
+          <span class="chip">Инвентаризация</span>
+          <span class="chip">Регламенты</span>
+          <span class="chip">Телеграм-бот</span>
+          <span class="chip">Реестры ↔ ГИС</span>
+          <span class="chip">Деловая переписка</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAM (by days) -->
+  <section id="program">
+    <div class="wrap">
+      <div class="row" style="align-items:center;justify-content:space-between">
+        <h2>Ход работ по программе</h2>
+        <div class="search no-export">
+          <input type="search" id="search" placeholder="Поиск по разделам (напр.: «бот», «регламенты», «реестры»)" inputmode="search"/>
+        </div>
+      </div>
+
+      <div class="day open">
+        <div class="day-h">
+          <div class="d">10.09.2025 (среда)</div>
+          <small>Кабинетные сессии</small>
+          <button class="toggle" aria-label="Свернуть/развернуть"></button>
+        </div>
+        <div class="day-b">
+          <div class="timeline">
+            <div class="evt" data-q="формат цели визита">
+              <h4>Формат и цели визита</h4>
+              <div class="desc">Рамки, роли, ожидаемые результаты; порядок обмена данными и фиксации результатов.</div>
+            </div>
+            <div class="evt" data-q="регламенты приказы алгоритмы доступ к вл волс">
+              <h4>Регламенты и приказы</h4>
+              <div class="desc">Алгоритмы взаимодействия, регламент оказания услуг доступа к ВЛ для размещения ВОЛС; комплект форм/шаблонов.</div>
+            </div>
+            <div class="evt" data-q="лучшие практики гарантийные письма претензионная работа телеграм бот мобильные формы">
+              <h4>Лучшие практики</h4>
+              <div class="desc">Стандартизированные письма, претензионно-договорная логика, мобильные формы и телеграм-бот: карточки точек, вложения, выгрузки.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day">
+        <div class="day-h">
+          <div class="d">11.09.2025 (четверг)</div>
+          <small>Выездные демонстрации</small>
+          <button class="toggle" aria-label="Свернуть/развернуть"></button>
+        </div>
+        <div class="day-b">
+          <div class="timeline">
+            <div class="evt" data-q="контроль договорного волс сверка реестры схемы фиксация геометки фото">
+              <h4>Контроль договорного ВОЛС</h4>
+              <div class="desc">Выборочные точки, сверка с реестрами/схемами; фиксация (фото/геометки), формирование материалов для отчётности и договорной работы.</div>
+            </div>
+            <div class="evt" data-q="процесс учет чек листы обмен данными">
+              <h4>Процессная часть</h4>
+              <div class="desc">Демонстрация учёта: чек-листы, маршруты данных, сводные выгрузки.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="day">
+        <div class="day-h">
+          <div class="d">12.09.2025 (пятница)</div>
+          <small>Итоги и протокол</small>
+          <button class="toggle" aria-label="Свернуть/развернуть"></button>
+        </div>
+        <div class="day-b">
+          <div class="timeline">
+            <div class="evt" data-q="итоги обратная связь тиражирование">
+              <h4>Подведение итогов</h4>
+              <div class="desc">Свод результатов, обратная связь, перечень тиражируемых практик и дальнейшие шаги.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BEST PRACTICES -->
+  <section id="best">
+    <div class="wrap grid">
+      <div class="col-12 card">
+        <h2>Каталог лучших практик</h2>
+        <ul style="margin:0 0 8px 18px">
+          <li>Единый алгоритм взаимодействия: роли, сроки, ответственность.</li>
+          <li>Короткие чек-листы осмотра (мобильные), валидация обязательных полей.</li>
+          <li>Мобильные формы + телеграм-бот: карточки, вложения, геопривязка, унифицированные выгрузки.</li>
+          <li>Единые шаблоны деловой переписки и уведомлений в актуальной редакции.</li>
+          <li>Регулярная авто-сверка «реестры договоров ↔ структура сети (ГИС)» и выпуск «дельт» по филиалам.</li>
+        </ul>
+        <div class="hint">Материалы готовы к тиражированию на филиалы.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATTACHMENTS -->
+  <section id="attachments">
+    <div class="wrap">
+      <h2>Вложения и ссылки</h2>
+      <div class="att">
+        <!-- 1 -->
+        <div class="tile">
+          <div class="head">1) Итоговый отчёт (Word)</div>
+          <div class="note">Скачать сформированный DOCX из содержимого страницы или исходный файл.</div>
+          <div class="row">
+            <button class="btn" id="docxBtn2">Скачать как DOCX</button>
+            <a class="btn" id="originalDocBtn2" href="assets/final-report.docx" download>Исходный Word</a>
+          </div>
+        </div>
+        <!-- 2 -->
+        <div class="tile">
+          <div class="head">2) Регламент размещения ВОЛС</div>
+          <div class="note">Папка Google Drive с регламентом.</div>
+          <a class="btn" id="reglamentLink" href="#" target="_blank" rel="noopener">Открыть папку</a>
+        </div>
+        <!-- 3 -->
+        <div class="tile">
+          <div class="head">3) Фото/видео материалы проверки</div>
+          <div class="note">Папка Google Drive с медиа.</div>
+          <a class="btn" id="mediaLink" href="#" target="_blank" rel="noopener">Открыть папку</a>
+        </div>
+        <!-- 4 -->
+        <div class="tile">
+          <div class="head">4) Маршрут осмотра</div>
+          <div class="note">Файл с маршрутом (PDF/KMZ/GPX).</div>
+          <div class="row">
+            <a class="btn" id="routeFile" href="assets/route.pdf" target="_blank" download>Скачать файл</a>
+          </div>
+        </div>
+        <!-- 5 -->
+        <div class="tile">
+          <div class="head">5) Интеллектуальная система уведомлений (Telegram-бот)</div>
+          <div class="note">Демо-страница с функционалом (htmlpreview).</div>
+          <a class="btn" href="https://htmlpreview.github.io/?https://gist.githubusercontent.com/ashinoff/85fb0c42f1f6540df55cf8b3aec32295/raw/5435151814eb0d9ea8af9562962784f5b7b0d5f5/gistfile1.txt#features" target="_blank" rel="noopener">Открыть</a>
+        </div>
+        <!-- 6 -->
+        <div class="tile">
+          <div class="head">6) Шаблоны деловой переписки</div>
+          <div class="note">Отдельные кнопки по каждому документу (можно положить в /assets/).</div>
+          <div class="row">
+            <a class="btn" id="tplGuarantee" href="assets/garantiynoe_pismo.doc" download>Гарантийное письмо</a>
+            <a class="btn" id="tplClaim" href="assets/pretenziya.docx" download>Претензионное письмо</a>
+            <a class="btn" id="tplAct" href="assets/akt_inventarizacii.docm" download>Акт инвентаризации</a>
+          </div>
+        </div>
+        <!-- 7 -->
+        <div class="tile">
+          <div class="head">7) Алгоритм работы по гарантийному письму</div>
+          <div class="note">Папка Google Drive.</div>
+          <a class="btn" id="algoGuaranteeLink" href="#" target="_blank" rel="noopener">Открыть папку</a>
+        </div>
+        <!-- 8 -->
+        <div class="tile">
+          <div class="head">8) Формат уведомлений о выявленном БД ВОЛС</div>
+          <div class="note">Файл-шаблон уведомления.</div>
+          <a class="btn" id="bdNotifLink" href="#" target="_blank" rel="noopener">Открыть файл</a>
+        </div>
+        <!-- 9 -->
+        <div class="tile">
+          <div class="head">9) ВОЛС: Аналитика и отчётность</div>
+          <div class="note">Сводная аналитика и отчёты (внешняя страница). Ниже — папка с 2 файлами для загрузки.</div>
+          <div class="row">
+            <a class="btn" href="https://anatoliy031.github.io/Testvols/" target="_blank" rel="noopener">Открыть аналитику</a>
+            <a class="btn" id="analyticsUploadsLink" href="#" target="_blank" rel="noopener">Папка: 2 файла для загрузки</a>
+          </div>
+        </div>
+        <!-- 10 -->
+        <div class="tile">
+          <div class="head">10) Приказы по инвентаризации</div>
+          <div class="note">Папка Google Drive.</div>
+          <a class="btn" id="ordersLink" href="#" target="_blank" rel="noopener">Открыть папку</a>
+        </div>
+      </div>
+      <div class="hint" style="margin-top:8px">Подставьте ваши ссылки в блоке конфигурации (вверху JS) или положите файлы в <code>/assets/</code>.</div>
+    </div>
+  </section>
+</main>
+
+<!-- Floating actions -->
+<div id="quick-actions" class="no-print">
+  <button class="btn" id="themeBtn">🌗 Тема</button>
+  <button class="btn" id="topBtn">⬆️ Наверх</button>
+</div>
+
+<footer class="no-print">
+  <div class="wrap" style="padding:22px 0 30px;color:var(--muted);text-align:center">
+    © 2025, АО «Россети Кубань». Итоговый отчёт по визиту рабочей группы ВОЛС.
+  </div>
+</footer>
+
+<!-- ======= JS ======= -->
+<script>
+  // ----------- CONFIG: замените ссылки здесь -----------
+  const LINKS = {
+    // Папки/файлы на Google Drive:
+    reglamentFolder: "https://drive.google.com/drive/folders/XXXXXXXXX",   // 2) Регламент размещения ВОЛС
+    mediaFolder:     "https://drive.google.com/drive/folders/YYYYYYYYY",   // 3) Фото/видео материалы проверки
+    algoGuarantee:   "https://drive.google.com/drive/folders/ZZZZZZZZZ",   // 7) Алгоритм работы по гарантийному письму
+    bdNotifFile:     "https://drive.google.com/file/d/AAAAAAAAA/view",     // 8) Формат уведомлений о БД ВОЛС (файл)
+    analyticsUploads:"https://drive.google.com/drive/folders/BBBBBBBBB",   // 9) Папка: 2 файла для загрузки
+    ordersFolder:    "https://drive.google.com/drive/folders/CCCCCCCCC",   // 10) Приказы по инвентаризации
+
+    // Локальные ассеты (если храните в /assets/ репозитория):
+    originalDocx: "assets/final-report.docx", // исходный итоговый отчёт Word (положите сюда файл из вложений)
+    routeFile:    "assets/route.pdf",         // файл маршрута осмотра (pdf/kmz/gpx)
+    tplGuarantee: "assets/garantiynoe_pismo.doc",   // Прил.4 «Гарантийное письмо»
+    tplClaim:     "assets/pretenziya.docx",         // Прил.3 «Претензионное письмо»
+    tplAct:       "assets/akt_inventarizacii.docm", // Прил.2 «Акт инвентаризации»
+  };
+  // -----------------------------------------------------
+
+  // Shortcuts
+  const $  = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  // Hook links
+  function setHref(id, url){ const el = document.getElementById(id); if(el && url) el.href = url; }
+  setHref('reglamentLink', LINKS.reglamentFolder);
+  setHref('mediaLink',     LINKS.mediaFolder);
+  setHref('algoGuaranteeLink', LINKS.algoGuarantee);
+  setHref('bdNotifLink',   LINKS.bdNotifFile);
+  setHref('analyticsUploadsLink', LINKS.analyticsUploads);
+  setHref('ordersLink',    LINKS.ordersFolder);
+  setHref('originalDocBtn',LINKS.originalDocx);
+  setHref('originalDocBtn2',LINKS.originalDocx);
+  setHref('routeFile',     LINKS.routeFile);
+  setHref('tplGuarantee',  LINKS.tplGuarantee);
+  setHref('tplClaim',      LINKS.tplClaim);
+  setHref('tplAct',        LINKS.tplAct);
+
+  // Burger mobile nav
+  const mnav = $('#mnav');
+  $('#burger')?.addEventListener('click', ()=>{ mnav.classList.add('show'); mnav.setAttribute('aria-hidden','false'); });
+  $('#closeMnav')?.addEventListener('click', ()=>{ mnav.classList.remove('show'); mnav.setAttribute('aria-hidden','true'); });
+  $$('#mnav a').forEach(a=>a.addEventListener('click', ()=>{ mnav.classList.remove('show'); }));
+
+  // Theme / to top
+  $('#themeBtn')?.addEventListener('click', ()=>{
+    const cur = document.documentElement.getAttribute('data-theme');
+    document.documentElement.setAttribute('data-theme', cur === 'light' ? 'dark' : 'light');
+  });
+  $('#topBtn')?.addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
+
+  // Day accordions
+  $$('.day .toggle').forEach(btn=> btn.addEventListener('click', ()=> btn.closest('.day').classList.toggle('open')));
+
+  // Search filter
+  $('#search')?.addEventListener('input', e=>{
+    const q = e.target.value.trim().toLowerCase();
+    $$('.evt').forEach(evt=>{
+      const text = (evt.innerText||'').toLowerCase();
+      evt.style.display = text.includes(q) ? '' : 'none';
+    });
+  });
+
+  // ===== Export: PDF (html2pdf.js) =====
+  function loadScript(src){ return new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
+  async function ensureHtml2Pdf(){
+    if(window.html2pdf) return true;
+    const cdns = [
+      "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js",
+      "https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js",
+      "https://unpkg.com/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"
+    ];
+    for(const u of cdns){ try{ await loadScript(u); return true; }catch(e){} }
+    return false;
+  }
+  async function exportPdf(){
+    const ok = await ensureHtml2Pdf();
+    if(!ok){ window.print(); return; } // фолбэк
+    const el = document.getElementById('exportArea');
+    const opt = {
+      margin:[10,10,12,10], filename:'Итоговый_отчёт_ВОЛС.pdf',
+      image:{type:'jpeg',quality:0.98}, html2canvas:{scale:Math.min(2, window.devicePixelRatio||1.5),useCORS:true},
+      jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}, pagebreak:{mode:['css','legacy']}
+    };
+    await html2pdf().from(el).set(opt).save();
+  }
+  $('#pdfBtn')?.addEventListener('click', exportPdf);
+
+  // ===== Export: Word (html-docx-js) =====
+  async function ensureDocxLib(){
+    if(window.htmlDocx) return true;
+    const cdns = [
+      "https://cdnjs.cloudflare.com/ajax/libs/html-docx-js/0.4.1/html-docx.js",
+      "https://cdn.jsdelivr.net/npm/html-docx-js@0.4.1/dist/html-docx.js"
+    ];
+    for(const u of cdns){ try{ await loadScript(u); return true; }catch(e){} }
+    return false;
+  }
+  function saveBlob(blob, filename){
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },0);
+  }
+  async function exportDocx(){
+    const ok = await ensureDocxLib();
+    if(!ok){ location.href = LINKS.originalDocx; return; } // фолбэк — скачать исходник
+    const el = document.getElementById('exportArea').cloneNode(true);
+
+    // Скрываем элементы с классом .no-print (если присутствуют внутри exportArea)
+    el.querySelectorAll('.no-print,.no-export').forEach(n=> n.remove());
+
+    // Базовая обёртка документа
+    const doc = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+      body{font-family:Inter,Arial,sans-serif;color:#000}
+      h1,h2,h3{color:#0b1a2b}
+      .card{border:1px solid #d9e3f0;border-radius:10px;padding:12px}
+    </style></head><body>${el.innerHTML}</body></html>`;
+
+    const blob = window.htmlDocx.asBlob(doc,{orientation:'portrait',margins:{top:720,right:720,bottom:720,left:720}}); // 720=1"
+    saveBlob(blob,'Итоговый_отчёт_ВОЛС.docx');
+  }
+  $('#docxBtn')?.addEventListener('click', exportDocx);
+  $('#docxBtn2')?.addEventListener('click', exportDocx);
+
+</script>
+</body>
+</html>
