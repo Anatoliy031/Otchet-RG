@@ -8,21 +8,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root{
+      /* ТЁМНАЯ ТЕМА (единственная) */
       --rs-blue:#0033A0; --rs-blue-600:#0A47C6; --rs-accent:#00AEEF;
-      --bg:#f4f7fb; --card:#ffffff; --border:#e6edf6;
-      --ink:#0b1a2b; --muted:#5f6b7a;
+      --bg:#0c1324; --card:#111a30; --border:#1c2742;
+      --ink:#e9eef7; --muted:#b3c0d6;
       --ok:#0a7a2d; --warn:#b36b00; --bad:#b00020;
-      --radius:16px; --shadow:0 10px 30px rgba(0,0,0,.08);
+      --radius:16px; --shadow:0 10px 30px rgba(0,0,0,.35);
       --nav-h:60px;
     }
-    @media (prefers-color-scheme: dark){
-      :root{ --bg:#0c1324; --card:#111a30; --border:#1c2742; --ink:#e9eef7; --muted:#b3c0d6; --shadow:0 10px 30px rgba(0,0,0,.35) }
-    }
+
     *{box-sizing:border-box}
-    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;-webkit-text-size-adjust:100%}
-    a{color:var(--rs-blue-600);text-decoration:none}
+    html,body{
+      margin:0;padding:0;background:var(--bg);color:var(--ink);
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      -webkit-text-size-adjust:100%
+    }
+    a{color:var(--rs-accent);text-decoration:none}
     a:hover{text-decoration:underline}
-    button{cursor:pointer}
+    button{cursor:pointer;color:inherit}
 
     /* Header */
     header{
@@ -42,14 +45,15 @@
 
     /* Mobile sheet */
     .mnav{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;z-index:60}
-    .mnav .sheet{position:absolute;right:0;top:0;bottom:0;width:min(85vw,380px);background:linear-gradient(180deg,#0b1f56,#0a47c6);color:#fff;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:-8px 0 20px rgba(0,0,0,.3)}
+    .mnav .sheet{position:absolute;right:0;top:0;bottom:0;width:min(85vw,380px);
+      background:linear-gradient(180deg,#0b1f56,#0a47c6);color:#fff;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:-8px 0 20px rgba(0,0,0,.3)}
     .mnav a{color:#fff;font-weight:700;padding:12px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
     .mnav.show{display:block}
 
     /* Hero */
     .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--border);
       background:radial-gradient(900px 300px at 100% -60%, rgba(0,174,239,.25), transparent 60%),
-                 radial-gradient(700px 260px at -10% 0%, rgba(255,255,255,.35), transparent 60%),
+                 radial-gradient(700px 260px at -10% 0%, rgba(255,255,255,.15), transparent 60%),
                  linear-gradient(180deg, rgba(255,255,255,.06), transparent 40%);
     }
     .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding:22px 0 22px}
@@ -75,9 +79,9 @@
 
     /* Timeline / day accordions */
     .day{border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:12px;background:var(--card)}
-    .day-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;background:linear-gradient(90deg, rgba(0,51,160,.08), transparent)}
+    .day-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;background:linear-gradient(90deg, rgba(0,51,160,.18), transparent)}
     .day-h .d{font-weight:800} .day-h small{color:var(--muted);font-weight:600}
-    .toggle{appearance:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--border);display:grid;place-items:center;background:#fff}
+    .toggle{appearance:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--border);display:grid;place-items:center;background:#0f1730;color:#e9eef7}
     .toggle:after{content:"+";font-weight:800} .day.open .toggle:after{content:"–"}
     .day-b{display:none;padding:8px 10px 12px} .day.open .day-b{display:block}
     .timeline{position:relative;padding-left:20px}
@@ -108,7 +112,7 @@
       .title{color:#000}
       .day-b{display:block}
       .day{break-inside:avoid}
-      body{background:#fff}
+      body{background:#fff;color:#000}
     }
 
     /* Mobile */
@@ -365,7 +369,8 @@
           <div class="note">Сводная аналитика и отчёты.</div>
           <div class="row">
             <a class="btn" href="https://anatoliy031.github.io/Testvols/" target="_blank" rel="noopener">Открыть аналитику</a>
-            <a class="btn" id="analyticsUploadsLink" href="#" target="_blank" rel="noopener">Папка: 2 файла для загрузки</a>
+            <!-- Обновлено: ссылка на папку с 2 файлами -->
+            <a class="btn" id="analyticsUploadsLink" href="https://disk.yandex.ru/d/ze8lGDoAWyBE1g" target="_blank" rel="noopener">Папка: 2 файла для загрузки</a>
           </div>
         </div>
         <!-- 10 -->
@@ -382,7 +387,7 @@
 
 <!-- Floating actions -->
 <div id="quick-actions" class="no-print">
-  <button class="btn" id="themeBtn">🌗 Тема</button>
+  <!-- Оставили только кнопку «Наверх» (темной темы переключателя нет) -->
   <button class="btn" id="topBtn">⬆️ Наверх</button>
 </div>
 
@@ -404,11 +409,7 @@
   $('#closeMnav')?.addEventListener('click', ()=>{ mnav.classList.remove('show'); mnav.setAttribute('aria-hidden','true'); });
   $$('#mnav a').forEach(a=>a.addEventListener('click', ()=>{ mnav.classList.remove('show'); }));
 
-  // Theme / to top
-  $('#themeBtn')?.addEventListener('click', ()=>{
-    const cur = document.documentElement.getAttribute('data-theme');
-    document.documentElement.setAttribute('data-theme', cur === 'light' ? 'dark' : 'light');
-  });
+  // To top
   $('#topBtn')?.addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
 
   // Day accordions
@@ -446,7 +447,7 @@
     };
     await html2pdf().from(el).set(opt).save();
   }
-  $('#pdfBtn')?.addEventListener('click', exportPdf);
+  document.getElementById('pdfBtn')?.addEventListener('click', exportPdf);
 
   // ===== Export: Word (html-docx-js) =====
   async function ensureDocxLib(){
@@ -482,8 +483,8 @@
     const blob = window.htmlDocx.asBlob(doc,{orientation:'portrait',margins:{top:720,right:720,bottom:720,left:720}});
     saveBlob(blob,'Итоговый_отчёт_ВОЛС.docx');
   }
-  $('#docxBtn')?.addEventListener('click', exportDocx);
-  $('#docxBtn2')?.addEventListener('click', exportDocx);
+  document.getElementById('docxBtn')?.addEventListener('click', exportDocx);
+  document.getElementById('docxBtn2')?.addEventListener('click', exportDocx);
 </script>
 </body>
 </html>
